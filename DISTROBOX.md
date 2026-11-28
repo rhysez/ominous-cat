@@ -30,6 +30,8 @@ In the container, test that `docker --version` prints `podman version ...`. You 
 
 Then you should be able to run `docker compose up -d` from inside of the distrobox container.
 
+**Note**: If you're using a terminal which is integrated into your IDE, it's a good idea to run `distrobox-enter {container-name}` so that everything you do in that terminal happens via distrobox instead of the host. This saves you needing to use an external terminal for the distrobox stuff. If you're unsure of your container's name, run `distrobox ls`.
+
 ### PHP extensions
 You'll need the `redis` and `amqp` PHP extensions for Redis and RabbitMQ. Run this in the distrobox container:
 ```
