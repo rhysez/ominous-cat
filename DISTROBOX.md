@@ -29,3 +29,18 @@ This script will run `exec distrobox-host-exec podman "$@"`, which runs podman o
 In the container, test that `docker --version` prints `podman version ...`. You should also check in the container that `docker compose version` prints the compose version.
 
 Then you should be able to run `docker compose up -d` from inside of the distrobox container.
+
+### PHP extensions
+You'll need the `redis` and `amqp` PHP extensions for Redis and RabbitMQ. Run this in the distrobox container:
+```
+sudo apt install -y php8.4-redis php8.4-amqp
+php -m | grep -E "redis|amqp"
+```
+
+You also might want `npm`:
+```
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
+source ~/.bashrc
+nvm install --lts
+node --version && npm --version
+```
