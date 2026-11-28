@@ -3,9 +3,18 @@
 {% block title %}Posts{% endblock %}
 
 {% block body %}
-    {% for post in posts %}
-        <a href="{{ path('app_post_show', { slug: post.slug }) }}">
-            <h4>{{ post.title }}</h4>
-        </a>
-    {% endfor %}
+    {% if posts|length > 0 %}
+        <p>{{ posts|length }} posts.</p>
+        {% for post in posts %}
+            <a href="{{ path('app_post_show', { slug: post.slug }) }}">
+                <h4>{{ post.title }}</h4>
+            </a>
+        {% endfor %}
+        {% if previous >= 0 %}
+            <a href="{{ path('app_post_index', { offset: previous }) }}">Previous</a>
+        {% endif %}
+        {% if next < posts|length %}
+            <a href="{{ path('app_post_index', { offset: next }) }}">Next</a>
+        {% endif %}
+    {% endif %}
 {% endblock %}
