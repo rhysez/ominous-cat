@@ -4,7 +4,7 @@
 
 {% block body %}
     {% for post in posts %}
-        <a href="/post/{{ post.slug }}">
+        <a href="{{ path('app_post_show', { slug: post.slug }) }}">
             <h4>{{ post.title }}</h4>
         </a>
     {% endfor %}
