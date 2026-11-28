@@ -43,7 +43,7 @@ class DashboardController extends AbstractDashboardController
 
     public function configureMenuItems(): iterable
     {
-        yield MenuItem::linkToRoute('Back to the website', 'fas fa-home', 'app_post');
+        yield MenuItem::linkToRoute('Back to the website', 'fas fa-home', 'app_post_index');
         yield MenuItem::linkTo(PostCrudController::class, 'Posts', 'fas fa-map-marker-alt');
     }
 }
