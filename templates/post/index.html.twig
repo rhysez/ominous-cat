@@ -4,6 +4,8 @@
 
 {% block body %}
     {% for post in posts %}
-        <h4>{{ post.title }}</h4>
+        <a href="/post/{{ post.slug }}">
+            <h4>{{ post.title }}</h4>
+        </a>
     {% endfor %}
 {% endblock %}

@@ -3,7 +3,11 @@
 {% block title %}{{ post.title }}{% endblock %}
 
 {% block body %}
+    <h2>{{ post.title }}</h2>
     <article>
         {{ post.content }}
     </article>
+    <small>
+        {{ post.createdAt|format_datetime('medium', 'short') }}
+    </small>
 {% endblock %}
