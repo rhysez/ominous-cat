@@ -15,9 +15,8 @@ final class PostController extends AbstractController
     #[Route('/', name: 'app_post_index')]
     public function index(
         PostRepository $postRepository,
-        #[MapQueryParameter(options: ['min_range' => 0])] int $offset = 0
-    ): Response
-    {
+        #[MapQueryParameter(options: ['min_range' => 0])] int $offset = 0,
+    ): Response {
         $paginator = $postRepository->getPostPaginator($offset);
 
         return $this->render('post/index.html.twig', [

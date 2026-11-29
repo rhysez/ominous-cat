@@ -12,7 +12,7 @@ final class TwigEventListener
     public function __construct(
         private Environment $twig,
         private PostRepository $postRepository,
-    ){
+    ) {
     }
 
     #[AsEventListener]

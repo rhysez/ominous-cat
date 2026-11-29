@@ -49,6 +49,7 @@
         "twig/twig": "^2.12|^3.0"
     },
     "require-dev": {
+        "laravel/pint": "^1.32",
         "phpstan/phpstan": "^2.3",
         "phpstan/phpstan-doctrine": "^2.1",
         "phpunit/phpunit": "^13.4",
@@ -102,7 +103,8 @@
         "post-update-cmd": [
             "@auto-scripts"
         ],
-        "phpstan": "phpstan analyse"
+        "phpstan": "phpstan analyse",
+        "pint": "pint"
     },
     "conflict": {
         "symfony/symfony": "*"

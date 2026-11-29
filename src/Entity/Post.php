@@ -135,7 +135,7 @@ class Post
 
     public function computeSlug(SluggerInterface $slugger): void
     {
-        if (! $this->slug || $this->slug === '-') {
+        if (!$this->slug || '-' === $this->slug) {
             $this->setSlug((string) $slugger->slug((string) $this->title)->lower());
         }
     }
