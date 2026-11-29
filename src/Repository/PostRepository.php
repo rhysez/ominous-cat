@@ -10,10 +10,10 @@ use Doctrine\Persistence\ManagerRegistry;
 /**
  * @extends ServiceEntityRepository<Post>
  */
-class PostRepository extends ServiceEntityRepository
+class PostRepository extends ServiceEntityRepository implements \App\Domain\Repository\PostRepository
 {
     public const int POSTS_PER_PAGE = 5;
-    public const int RECENT_POSTS_COUNT = 2;
+    public const int RECENT_POSTS_COUNT = 3;
 
     public function __construct(ManagerRegistry $registry)
     {
