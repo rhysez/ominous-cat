@@ -36,6 +36,7 @@ final class PostFactory extends PersistentObjectFactory
             'subtitle' => self::faker()->text(255),
             'title' => self::faker()->text(255),
             'updatedAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
+            'publishedAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
         ];
     }
 

@@ -23,6 +23,7 @@ class PostRepository extends ServiceEntityRepository implements PostRepositoryIn
     public function getPostPaginator(int $offset): Paginator
     {
         $query = $this->createQueryBuilder('p')
+            ->where('p.publishedAt IS NOT NULL')
             ->orderBy('p.createdAt', 'DESC')
             ->setMaxResults(Post::POSTS_PER_PAGE)
             ->setFirstResult($offset)
@@ -37,6 +38,7 @@ class PostRepository extends ServiceEntityRepository implements PostRepositoryIn
     public function recent(): array
     {
         return $this->createQueryBuilder('p')
+            ->where('p.publishedAt IS NOT NULL')
             ->orderBy('p.createdAt', 'DESC')
             ->setMaxResults(Post::RECENT_POSTS_COUNT)
             ->getQuery()
@@ -48,6 +50,24 @@ class PostRepository extends ServiceEntityRepository implements PostRepositoryIn
     public function findAll(): array
     {
         return $this->findBy([], ['createdAt' => 'DESC']);
+    }
+
+    public function findAllPublished(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->where('p.publishedAt IS NOT NULL')
+            ->orderBy('p.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findAllDraft(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->where('p.publishedAt IS NULL')
+            ->orderBy('p.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
     }
 
     //    /**

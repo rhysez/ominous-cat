@@ -33,6 +33,7 @@ class PostControllerTest extends WebTestCase
         ]);
         PostFactory::createOne([
             'title' => 'Post 2',
+            'publishedAt' => null,
         ]);
 
         $crawler = $client->request('GET', '/posts');
@@ -42,5 +43,6 @@ class PostControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertContains('Post 1', $titles);
+        $this->assertNotContains('Post 2', $titles);
     }
 }

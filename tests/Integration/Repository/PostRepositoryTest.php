@@ -29,10 +29,12 @@ class PostRepositoryTest extends WebTestCase
         $this->post2 = PostFactory::createOne();
         $this->post3 = PostFactory::createOne();
         $this->post4 = PostFactory::createOne();
-        $this->post5 = PostFactory::createOne();
+        $this->post5 = PostFactory::createOne([
+            'publishedAt' => null,
+        ]);
     }
 
-    public function testFindAll(): void
+    public function testFindAllReturnsAllPosts(): void
     {
         $posts = $this->postRepository->findAll();
 
@@ -46,7 +48,7 @@ class PostRepositoryTest extends WebTestCase
         ], $posts);
     }
 
-    public function testRecent(): void
+    public function testRecentOnlyReturnsTheCorrectNumberOfPosts(): void
     {
         $recents = $this->postRepository->recent();
 
@@ -56,5 +58,28 @@ class PostRepositoryTest extends WebTestCase
             $this->post2,
             $this->post3,
         ], $recents);
+    }
+
+    public function testFindAllPublishedOnlyReturnsPublishedPosts(): void
+    {
+        $publishedPosts = $this->postRepository->findAllPublished();
+
+        $this->assertCount(4, $publishedPosts);
+        $this->assertEqualsCanonicalizing([
+            $this->post1,
+            $this->post2,
+            $this->post3,
+            $this->post4,
+        ], $publishedPosts);
+    }
+
+    public function testFindAllDraftOnlyReturnsDraftPosts(): void
+    {
+        $drafts = $this->postRepository->findAllDraft();
+
+        $this->assertCount(1, $drafts);
+        $this->assertEqualsCanonicalizing([
+            $this->post5,
+        ], $drafts);
     }
 }
