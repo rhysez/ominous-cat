@@ -3,8 +3,8 @@
 {% block title %}Posts{% endblock %}
 
 {% block body %}
+    <h2>Posts</h2>
     {% if posts|length > 0 %}
-        <p>{{ posts|length }} posts.</p>
         {% for post in posts %}
             <a href="{{ path('app_post_show', { slug: post.slug }) }}">
                 <h4>{{ post.title }}</h4>
@@ -16,5 +16,6 @@
         {% if next < posts|length %}
             <a href="{{ path('app_post_index', { offset: next }) }}">Next</a>
         {% endif %}
+        <p>There are a total of {{ posts|length }} posts.</p>
     {% endif %}
 {% endblock %}
