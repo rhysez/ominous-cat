@@ -2,7 +2,7 @@
 
 namespace App\EventListener;
 
-use App\Repository\PostRepository;
+use App\Repository\PostRepositoryInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
 use Twig\Environment;
@@ -11,7 +11,7 @@ final class TwigEventListener
 {
     public function __construct(
         private Environment $twig,
-        private PostRepository $postRepository,
+        private PostRepositoryInterface $postRepository,
     ) {
     }
 

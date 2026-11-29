@@ -2,12 +2,12 @@
 
 namespace App\Entity;
 
-use App\Repository\PostRepository;
+use App\Repository\PostRepositoryInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-#[ORM\Entity(repositoryClass: PostRepository::class)]
+#[ORM\Entity(repositoryClass: PostRepositoryInterface::class)]
 #[ORM\HasLifecycleCallbacks]
 class Post
 {

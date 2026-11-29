@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Domain\Repository;
+namespace App\Repository;
 
 use App\Entity\Post;
 
-interface PostRepository
+interface PostRepositoryInterface
 {
     /**
      * @return Post[]
