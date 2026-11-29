@@ -15,4 +15,13 @@ The `Makefile` automates the regeneration of the testing database and its migrat
 to go through the hassle of setting up their own testing database before being able to run any tests. It also serves as documentation 
 for setting up and migrating the testing database manually if required.
 
+### Styles
+The project uses Tailwind CSS for styling. The Symfony package configuration for Tailwind should be built automatically upon starting 
+the local dev server (see `.symfony.local.yaml`), however if you have issues with the configuration not building properly you can run the following
+to manually re-initialise and build it:
+```
+symfony console tailwind:init
+symfony console tailwind:build
+```
+
 

@@ -3,11 +3,11 @@
 {% block title %}Posts{% endblock %}
 
 {% block body %}
-    <h2>Posts</h2>
+    <h2 class="text-4xl font-bold text-slate-800">Posts</h2>
     {% if posts|length > 0 %}
         {% for post in posts %}
             <a href="{{ path('app_post_show', { slug: post.slug }) }}">
-                <h4>{{ post.title }}</h4>
+                <h4 class="text-lg font-semibold text-slate-800">{{ post.title }}</h4>
             </a>
         {% endfor %}
         {% if previous >= 0 %}
