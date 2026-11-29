@@ -12,7 +12,7 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PostRepository extends ServiceEntityRepository
 {
-    public const int POSTS_PER_PAGE = 10;
+    public const int POSTS_PER_PAGE = 2;
 
     public function __construct(ManagerRegistry $registry)
     {

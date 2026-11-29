@@ -20,12 +20,13 @@ final class PostController extends AbstractController
         $paginator = $postRepository->getPostPaginator($offset);
 
         return $this->render('post/index.html.twig', [
+            'posts' => $paginator,
             'previous' => $offset - PostRepository::POSTS_PER_PAGE,
             'next' => min(count($paginator), $offset + PostRepository::POSTS_PER_PAGE),
         ]);
     }
 
-    #[Route('/post/{slug}', name: 'app_post_show')]
+    #[Route('/posts/{slug}', name: 'app_post_show')]
     public function show(#[MapEntity(mapping: ['slug' => 'slug'])] Post $post): Response
     {
         return $this->render('post/show.html.twig', [
