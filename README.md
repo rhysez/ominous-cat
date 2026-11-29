@@ -15,6 +15,13 @@ The `Makefile` automates the regeneration of the testing database and its migrat
 to go through the hassle of setting up their own testing database before being able to run any tests. It also serves as documentation 
 for setting up and migrating the testing database manually if required.
 
+### Dependency Injection
+The project follows the *Dependency Injection* pattern to ensure that concrete implementations are decoupled from abstract interfaces.
+
+Where possible, services should be type hinted with their interfaces to allow the Symfony service container to autowire the concrete implementation.
+
+Ensure that services are explicitly wired in `config/services.yaml`, even if wiring can be done implicitly - this is for the benefit of documentation. 
+
 ### Styles
 The project uses Tailwind CSS for styling. The Symfony package configuration for Tailwind should be built automatically upon starting 
 the local dev server (see `.symfony.local.yaml`), however if you have issues with the configuration not building properly you can run the following
@@ -30,5 +37,3 @@ Icons come from `symfony/ux-icons` but they need to be individually pulled in li
 # imports the 'cat' icon from lucide
 symfony console ux:icons:import lucide:cat 
 ```
-
-
