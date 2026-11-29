@@ -19,6 +19,10 @@ class PostRepository extends ServiceEntityRepository
         parent::__construct($registry, Post::class);
     }
 
+
+    /**
+     * @return Paginator<Post>
+     */
     public function getPostPaginator(int $offset): Paginator
     {
         $query = $this->createQueryBuilder('p')

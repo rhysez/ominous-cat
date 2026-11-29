@@ -127,7 +127,7 @@ class Post
     }
 
     #[ORM\PrePersist]
-    public function setInitialTimestamps()
+    public function setInitialTimestamps(): void
     {
         $this->createdAt = new \DateTimeImmutable();
         $this->updatedAt = new \DateTimeImmutable();
