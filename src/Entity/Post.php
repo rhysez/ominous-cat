@@ -2,15 +2,18 @@
 
 namespace App\Entity;
 
-use App\Repository\PostRepositoryInterface;
+use App\Repository\PostRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-#[ORM\Entity(repositoryClass: PostRepositoryInterface::class)]
+#[ORM\Entity(repositoryClass: PostRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 class Post
 {
+    public const int POSTS_PER_PAGE = 5;
+    public const int RECENT_POSTS_COUNT = 3;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

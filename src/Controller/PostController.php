@@ -21,8 +21,8 @@ final class PostController extends AbstractController
 
         return $this->render('post/index.html.twig', [
             'posts' => $paginator,
-            'previous' => $offset - PostRepository::POSTS_PER_PAGE,
-            'next' => min(count($paginator), $offset + PostRepository::POSTS_PER_PAGE),
+            'previous' => $offset - Post::POSTS_PER_PAGE,
+            'next' => min(count($paginator), $offset + Post::POSTS_PER_PAGE),
         ]);
     }
 

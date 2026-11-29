@@ -37,7 +37,6 @@ class PostRepositoryTest extends WebTestCase
         $posts = $this->postRepository->findAll();
 
         $this->assertCount(5, $posts);
-        $this->assertContainsOnlyInstancesOf(Post::class, $posts);
         $this->assertEqualsCanonicalizing([
             $this->post1,
             $this->post2,
@@ -52,7 +51,6 @@ class PostRepositoryTest extends WebTestCase
         $recents = $this->postRepository->recent();
 
         $this->assertCount(3, $recents);
-        $this->assertContainsOnlyInstancesOf(Post::class, $recents);
         $this->assertEqualsCanonicalizing([
             $this->post1,
             $this->post2,

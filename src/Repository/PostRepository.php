@@ -12,9 +12,6 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PostRepository extends ServiceEntityRepository implements PostRepositoryInterface
 {
-    public const int POSTS_PER_PAGE = 5;
-    public const int RECENT_POSTS_COUNT = 3;
-
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Post::class);
@@ -27,7 +24,7 @@ class PostRepository extends ServiceEntityRepository implements PostRepositoryIn
     {
         $query = $this->createQueryBuilder('p')
             ->orderBy('p.createdAt', 'DESC')
-            ->setMaxResults(self::POSTS_PER_PAGE)
+            ->setMaxResults(Post::POSTS_PER_PAGE)
             ->setFirstResult($offset)
             ->getQuery();
 
@@ -41,7 +38,7 @@ class PostRepository extends ServiceEntityRepository implements PostRepositoryIn
     {
         return $this->createQueryBuilder('p')
             ->orderBy('p.createdAt', 'DESC')
-            ->setMaxResults(self::RECENT_POSTS_COUNT)
+            ->setMaxResults(Post::RECENT_POSTS_COUNT)
             ->getQuery()
             ->getResult();
     }
