@@ -12,7 +12,7 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PostRepository extends ServiceEntityRepository
 {
-    public const int POSTS_PER_PAGE = 1;
+    public const int POSTS_PER_PAGE = 10;
 
     public function __construct(ManagerRegistry $registry)
     {
@@ -28,6 +28,13 @@ class PostRepository extends ServiceEntityRepository
             ->getQuery();
 
         return new Paginator($query);
+    }
+
+    // This overrides the repository's base findAll method
+    // Orders by created instead of ID
+    public function findAll(): array
+    {
+        return $this->findBy([], ['createdAt' => 'DESC']);
     }
 
 //    /**

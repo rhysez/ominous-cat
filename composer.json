@@ -11,6 +11,7 @@
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.8",
         "easycorp/easyadmin-bundle": "^5",
+        "league/commonmark": "^2.10",
         "phpdocumentor/reflection-docblock": "^6.0",
         "phpstan/phpdoc-parser": "^2.4",
         "symfony/asset": "8.1.*",
@@ -42,8 +43,9 @@
         "symfony/validator": "8.1.*",
         "symfony/web-link": "8.1.*",
         "symfony/yaml": "8.1.*",
-        "twig/extra-bundle": "^2.12|^3.0",
+        "twig/extra-bundle": "^3.31",
         "twig/intl-extra": "^3",
+        "twig/markdown-extra": "^3.31",
         "twig/twig": "^2.12|^3.0"
     },
     "require-dev": {
