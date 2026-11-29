@@ -3,19 +3,33 @@
 {% block title %}Posts{% endblock %}
 
 {% block body %}
-    <h2 class="text-4xl font-bold text-slate-800">Posts</h2>
-    {% if posts|length > 0 %}
-        {% for post in posts %}
-            <a href="{{ path('app_post_show', { slug: post.slug }) }}">
-                <h4 class="text-lg font-semibold text-slate-800">{{ post.title }}</h4>
-            </a>
-        {% endfor %}
-        {% if previous >= 0 %}
-            <a href="{{ path('app_post_index', { offset: previous }) }}">Previous</a>
+    <div class="mx-auto max-w-2xl px-4 py-12" xmlns:twig="">
+        <h2 class="text-4xl font-bold tracking-tight text-slate-900">Posts</h2>
+
+        {% if posts|length > 0 %}
+            <div class="mt-8 divide-y divide-slate-200">
+                {% for post in posts %}
+                    <twig:PostCard :post="post" />
+                {% endfor %}
+            </div>
+
+            <nav class="mt-10 flex items-center justify-between">
+                {% if previous >= 0 %}
+                    <twig:Button :href="path('app_post_index', { offset: previous })">&larr; Previous</twig:Button>
+                {% else %}
+                    <span></span>
+                {% endif %}
+
+                {% if next < posts|length %}
+                    <twig:Button :href="path('app_post_index', { offset: next })">Next &rarr;</twig:Button>
+                {% endif %}
+            </nav>
+
+            <p class="mt-6 text-sm text-slate-500">
+                There are a total of {{ posts|length }} posts.
+            </p>
+        {% else %}
+            <p class="mt-8 text-slate-600">No posts yet.</p>
         {% endif %}
-        {% if next < posts|length %}
-            <a href="{{ path('app_post_index', { offset: next }) }}">Next</a>
-        {% endif %}
-        <p>There are a total of {{ posts|length }} posts.</p>
-    {% endif %}
+    </div>
 {% endblock %}

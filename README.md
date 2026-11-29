@@ -23,5 +23,6 @@ to manually re-initialise and build it:
 symfony console tailwind:init
 symfony console tailwind:build
 ```
+The project also makes use of the `symfony/ux-twig-component` Symfony package for UI components. All UI components can be found in `templates/components`.
 
 

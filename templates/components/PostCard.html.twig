@@ -1,0 +1,14 @@
+{% props post %}
+<article {{ attributes.defaults({class: 'py-6'}) }}>
+    <a href="{{ path('app_post_show', { slug: post.slug }) }}" class="group block">
+        <h4 class="text-xl font-semibold text-slate-900 group-hover:text-indigo-600">
+            {{ post.title }}
+        </h4>
+        {% if post.subtitle %}
+            <p class="mt-1 text-slate-600">{{ post.subtitle }}</p>
+        {% endif %}
+        <time class="mt-2 block text-sm text-slate-500" datetime="{{ post.createdAt|date('c') }}">
+            {{ post.createdAt|format_datetime('medium', 'none') }}
+        </time>
+    </a>
+</article>
