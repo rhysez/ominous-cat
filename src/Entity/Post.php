@@ -5,8 +5,10 @@ namespace App\Entity;
 use App\Repository\PostRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 #[ORM\Entity(repositoryClass: PostRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Post
 {
     #[ORM\Id]
@@ -122,5 +124,19 @@ class Post
         $this->publishedAt = $publishedAt;
 
         return $this;
+    }
+
+    #[ORM\PrePersist]
+    public function setInitialTimestamps()
+    {
+        $this->createdAt = new \DateTimeImmutable();
+        $this->updatedAt = new \DateTimeImmutable();
+    }
+
+    public function computeSlug(SluggerInterface $slugger): void
+    {
+        if (! $this->slug || $this->slug === '-') {
+            $this->setSlug((string) $slugger->slug((string) $this->title)->lower());
+        }
     }
 }

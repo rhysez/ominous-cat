@@ -40,7 +40,7 @@ class PostCrudController extends AbstractCrudController
     {
         yield IdField::new('id')->hideOnForm();
         yield TextField::new('title');
-        yield TextField::new('slug');
+        yield TextField::new('slug')->hideOnForm();
         yield TextField::new('subtitle')->hideOnIndex();
         yield TextareaField::new('content')->hideOnIndex();
 
@@ -50,8 +50,6 @@ class PostCrudController extends AbstractCrudController
         ]);
         if (Crud::PAGE_EDIT === $pageName) {
             yield $createdAt->setFormTypeOption('disabled', true);
-        } else {
-            yield $createdAt;
         }
     }
 }
