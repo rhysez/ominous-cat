@@ -12,7 +12,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PostRepository extends ServiceEntityRepository
 {
-    public const int POSTS_PER_PAGE = 2;
+    public const int POSTS_PER_PAGE = 5;
+    public const int RECENT_POSTS_COUNT = 2;
 
     public function __construct(ManagerRegistry $registry)
     {
@@ -31,6 +32,18 @@ class PostRepository extends ServiceEntityRepository
             ->getQuery();
 
         return new Paginator($query);
+    }
+
+    /**
+     * @return Post[]
+     */
+    public function recent(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->orderBy('p.createdAt', 'DESC')
+            ->setMaxResults(self::RECENT_POSTS_COUNT)
+            ->getQuery()
+            ->getResult();
     }
 
     // This overrides the repository's base findAll method

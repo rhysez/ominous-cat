@@ -3,6 +3,9 @@
 {% block title %}{{ post.title }}{% endblock %}
 
 {% block body %}
+
+    {{ include('common/_header.html.twig') }}
+
     <div class="mx-auto max-w-2xl px-4 py-12" xmlns:twig="">
         <twig:Button :href="path('app_post_index')">&larr; All posts</twig:Button>
 

@@ -25,4 +25,10 @@ symfony console tailwind:build
 ```
 The project also makes use of the `symfony/ux-twig-component` Symfony package for UI components. All UI components can be found in `templates/components`.
 
+Icons come from `symfony/ux-icons` but they need to be individually pulled in like so:
+```
+# imports the 'cat' icon from lucide
+symfony console ux:icons:import lucide:cat 
+```
+
 

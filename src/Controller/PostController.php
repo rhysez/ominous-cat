@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class PostController extends AbstractController
 {
-    #[Route('/', name: 'app_post_index')]
+    #[Route('/posts', name: 'app_post_index')]
     public function index(
         PostRepository $postRepository,
         #[MapQueryParameter(options: ['min_range' => 0])] int $offset = 0,
